@@ -1,0 +1,163 @@
+﻿<Window x:Class="VisualControls.AlphanumericKeyboard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         xmlns:vm="clr-namespace:VisualControls.ViewModels"
+        Title="" Width="740" MinWidth="745" MaxWidth="745" 
+        MinHeight="326" MaxHeight="326" Height="326"
+        Background="DimGray" KeyUp="OnWindowKeyUp" ShowInTaskbar="False" 
+        WindowStartupLocation="CenterOwner" WindowStyle="None" Loaded="OnWindowLoaded" >
+    <Window.Resources>
+        <ResourceDictionary>
+
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes\Generic.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <vm:KeyboardManager x:Key="KeyboardManager" />
+
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Margin="1">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <TextBox Margin="1" x:Name="KeyboardTextBox" VerticalAlignment="Center" VerticalContentAlignment="Center" HorizontalContentAlignment="Right" 
+                     Style="{Binding Source={StaticResource FontLarge}}" />
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="24*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="53*"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="KeyAlpha_0_0" Grid.Column="0" Content="{Binding Items[KeyAlpha_0_0].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_0_1" Grid.Column="1" Content="{Binding Items[KeyAlpha_0_1].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_0_2" Grid.Column="2" Content="{Binding Items[KeyAlpha_0_2].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_0_3" Grid.Column="3" Content="{Binding Items[KeyAlpha_0_3].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_0_4" Grid.Column="4" Content="{Binding Items[KeyAlpha_0_4].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_0_5" Grid.Column="5" Content="{Binding Items[KeyAlpha_0_5].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_0_6" Grid.Column="6" Content="{Binding Items[KeyAlpha_0_6].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_0_7" Grid.Column="7" Content="{Binding Items[KeyAlpha_0_7].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_0_8" Grid.Column="8" Content="{Binding Items[KeyAlpha_0_8].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_0_9" Grid.Column="9" Content="{Binding Items[KeyAlpha_0_9].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_0_10" Grid.Column="10" Content="{Binding Items[KeyAlpha_0_10].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_0_11" Grid.Column="11" Content="{Binding Items[KeyAlpha_0_11].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_0_12" Grid.Column="12" Content="{Binding Items[KeyAlpha_0_12].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_0_13" Grid.Column="13" Content="{Binding Items[KeyAlpha_0_13].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardAutoHorizontalButtonStyle}" Click="OnBkspClick"/>
+        </Grid>
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Button x:Name="KeyAlpha_1_0" Grid.Row="0" Grid.Column="0" Content="{Binding Items[KeyAlpha_1_0].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardAutoHorizontalButtonStyle}" Click="OnTabClick"/>
+            <Button x:Name="KeyAlpha_1_1" Grid.Row="0" Grid.Column="1" Content="{Binding Items[KeyAlpha_1_1].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_1_2" Grid.Row="0" Grid.Column="2" Content="{Binding Items[KeyAlpha_1_2].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_1_3" Grid.Row="0" Grid.Column="3" Content="{Binding Items[KeyAlpha_1_3].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_1_4" Grid.Row="0" Grid.Column="4" Content="{Binding Items[KeyAlpha_1_4].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_1_5" Grid.Row="0" Grid.Column="5" Content="{Binding Items[KeyAlpha_1_5].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_1_6" Grid.Row="0" Grid.Column="6" Content="{Binding Items[KeyAlpha_1_6].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_1_7" Grid.Row="0" Grid.Column="7" Content="{Binding Items[KeyAlpha_1_7].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_1_8" Grid.Row="0" Grid.Column="8" Content="{Binding Items[KeyAlpha_1_8].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_1_9" Grid.Row="0" Grid.Column="9" Content="{Binding Items[KeyAlpha_1_9].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_1_10" Grid.Row="0" Grid.Column="10" Content="{Binding Items[KeyAlpha_1_10].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_1_11" Grid.Row="0" Grid.Column="11" Content="{Binding Items[KeyAlpha_1_11].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_1_12" Grid.Row="0" Grid.Column="12" Content="{Binding Items[KeyAlpha_1_12].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_1_13" Grid.Row="0" Grid.Column="14" Grid.RowSpan="2" Content="{Binding Items[KeyAlpha_1_13].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardAutoButtonStyle}" FontSize="14" Click="OnEnterClick" />
+
+            <Button x:Name="KeyAlpha_2_0" Grid.Row="1" Grid.Column="0" Content="{Binding Items[KeyAlpha_2_0].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardAutoHorizontalButtonStyle}" FontSize="14" Click="OnCapsLockClick" />
+            <Button x:Name="KeyAlpha_2_1" Grid.Row="1" Grid.Column="1" Content="{Binding Items[KeyAlpha_2_1].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_2_2" Grid.Row="1" Grid.Column="2" Content="{Binding Items[KeyAlpha_2_2].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_2_3" Grid.Row="1" Grid.Column="3" Content="{Binding Items[KeyAlpha_2_3].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_2_4" Grid.Row="1" Grid.Column="4" Content="{Binding Items[KeyAlpha_2_4].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_2_5" Grid.Row="1" Grid.Column="5" Content="{Binding Items[KeyAlpha_2_5].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_2_6" Grid.Row="1" Grid.Column="6" Content="{Binding Items[KeyAlpha_2_6].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_2_7" Grid.Row="1" Grid.Column="7" Content="{Binding Items[KeyAlpha_2_7].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_2_8" Grid.Row="1" Grid.Column="8" Content="{Binding Items[KeyAlpha_2_8].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_2_9" Grid.Row="1" Grid.Column="9" Content="{Binding Items[KeyAlpha_2_9].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_2_10" Grid.Row="1" Grid.Column="10" Content="{Binding Items[KeyAlpha_2_10].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_2_11" Grid.Row="1" Grid.Column="11" Content="{Binding Items[KeyAlpha_2_11].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_2_12" Grid.Row="1" Grid.Column="12" Content="{Binding Items[KeyAlpha_2_12].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+        </Grid>
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2.5*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="4*"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="KeyAlpha_3_0" Grid.Column="0" Content="{Binding Items[KeyAlpha_3_0].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardAutoHorizontalButtonStyle}" FontSize="14" Click="OnCapsLeftClick" />
+            <Button x:Name="KeyAlpha_3_1" Grid.Column="1" Content="{Binding Items[KeyAlpha_3_1].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_3_2" Grid.Column="2" Content="{Binding Items[KeyAlpha_3_2].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_3_3" Grid.Column="3" Content="{Binding Items[KeyAlpha_3_3].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_3_4" Grid.Column="4" Content="{Binding Items[KeyAlpha_3_4].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_3_5" Grid.Column="5" Content="{Binding Items[KeyAlpha_3_5].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_3_6" Grid.Column="6" Content="{Binding Items[KeyAlpha_3_6].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_3_7" Grid.Column="7" Content="{Binding Items[KeyAlpha_3_7].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_3_8" Grid.Column="8" Content="{Binding Items[KeyAlpha_3_8].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_3_9" Grid.Column="9" Content="{Binding Items[KeyAlpha_3_9].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_3_10" Grid.Column="10" Content="{Binding Items[KeyAlpha_3_10].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_3_11" Grid.Column="11" Content="{Binding Items[KeyAlpha_3_11].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+            <Button x:Name="KeyAlpha_3_12" Grid.Column="12" Content="{Binding Items[KeyAlpha_3_12].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardAutoHorizontalButtonStyle}" FontSize="14" Click="OnCapsRightClick" />
+        </Grid>
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="11*"/>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="KeyAlpha_4_0" Grid.Column="0" Content="{Binding Items[KeyAlpha_4_0].Text, Source={StaticResource KeyboardManager}}" IsEnabled="False" Style="{StaticResource KeyboardAutoHorizontalButtonStyle}" FontSize="14" Click="OnCtrlLeftClick" />
+            <Button x:Name="KeyAlpha_4_1" Grid.Column="1" Content="{Binding Items[KeyAlpha_4_1].Text, Source={StaticResource KeyboardManager}}" IsEnabled="False" Style="{StaticResource KeyboardAutoHorizontalButtonStyle}" FontSize="14" Click="OnAltClick" />
+            <Button x:Name="KeyAlpha_4_2" Grid.Column="2" Content="{Binding Items[KeyAlpha_4_2].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardAutoHorizontalButtonStyle}" FontSize="14" Click="OnSpaceClick" />
+            <Button x:Name="KeyAlpha_4_3" Grid.Column="3" Content="{Binding Items[KeyAlpha_4_3].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardAutoHorizontalButtonStyle}" FontSize="14" Click="OnAltGrClick" />
+            <Button x:Name="KeyAlpha_4_4" Grid.Column="4" Content="{Binding Items[KeyAlpha_4_4].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardAutoHorizontalButtonStyle}" FontSize="14" Click="OnExitClick" />
+
+        </Grid>
+    </Grid>
+</Window>

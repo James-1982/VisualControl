@@ -1,0 +1,27 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" >
+
+    <ResourceDictionary.MergedDictionaries>
+        
+        <ResourceDictionary Source="/VisualControls;component/Resources/Fonts.xaml" />
+        <ResourceDictionary Source="/VisualControls;component/Resources/Palette.xaml" />
+        <ResourceDictionary Source="/VisualControls;component/Resources/Paths.xaml" />
+        <ResourceDictionary Source="/VisualControls;component/Resources/Converters.xaml" />
+        <ResourceDictionary Source="/VisualControls;component/Resources/BaseControls.xaml" />
+        
+        <ResourceDictionary Source="/VisualControls;component/Controls/Buttons/Styles/Buttons.xaml" />
+        <ResourceDictionary Source="/VisualControls;component/Controls/Buttons/Styles/JButtons.xaml" />
+        <ResourceDictionary Source="/VisualControls;component/Controls/InputBox/Styles/InputBox.xaml" />
+        <ResourceDictionary Source="/VisualControls;component/Controls/Indicators/Styles/Indicators.xaml" />
+        <ResourceDictionary Source="/VisualControls;component/Controls/Switch/Styles/Switches.xaml" />
+        <ResourceDictionary Source="/VisualControls;component/Controls/Sliders/Styles/Sliders.xaml" />
+        <ResourceDictionary Source="/VisualControls;component/Controls/CheckBox/Styles/CheckBox.xaml" />
+        <ResourceDictionary Source="/VisualControls;component/Controls/RadioButton/Styles/RadioButton.xaml" />
+        <ResourceDictionary Source="/VisualControls;component/Controls/Browser/Styles/BrowserControls.xaml" />
+        
+        <ResourceDictionary Source="/VisualControls;component/UserControls/Pads/Styles/Pads.xaml" />
+        <ResourceDictionary Source="/VisualControls;component/UserControls/Sliders/Styles/Sliders.xaml" />
+        <ResourceDictionary Source="/VisualControls;component/UserControls/TimePickers/Styles/TimePickers.xaml" />
+
+    </ResourceDictionary.MergedDictionaries>
+
+</ResourceDictionary>

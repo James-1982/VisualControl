@@ -1,0 +1,117 @@
+﻿<Window x:Class="VisualControls.NumericKeyboard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:VisualControls.ViewModels"
+        Title=""
+        Name="numericKeyboard"
+        Width="210" MinWidth="210" MaxWidth="210"
+        Background="DimGray" KeyUp="OnWindowKeyUp" ShowInTaskbar="False" 
+        WindowStartupLocation="CenterOwner" WindowStyle="None" Loaded="OnWindowLoaded" >
+    <Window.Resources>
+        <ResourceDictionary>
+            <vm:KeyboardManager x:Key="KeyboardManager" />
+ 
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes\Generic.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Margin="1">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="0"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="0"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="0"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="0"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="0"/>
+
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="0"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="0"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="0"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="0"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="1"  Grid.ColumnSpan="7" VerticalAlignment="Center" VerticalContentAlignment="Center" 
+               Foreground="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}"
+              MouseDown="OnLabelMouseDown">
+            <TextBlock x:Name="textBlockDesciption" />
+        </Label>
+
+        <Separator Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="7" Background="White"  Margin="2,10,2,2" />
+
+        <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Margin="1,1,5,1" x:Name="OldValueTextBox" IsEnabled="False"
+               VerticalAlignment="Bottom" VerticalContentAlignment="Center" HorizontalContentAlignment="Right" />
+        <TextBox Grid.Row="2" Grid.Column="5" Grid.ColumnSpan="3" Margin="5,1,1,1" x:Name="KeyboardTextBox" 
+               VerticalAlignment="Bottom" VerticalContentAlignment="Center" HorizontalContentAlignment="Right" />
+
+        <Label Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Margin="2,0,0,0" Padding="0" >
+            <TextBlock Text="Old Value" TextWrapping="Wrap" Foreground="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}" />
+        </Label>
+        <Label Grid.Row="3" Grid.Column="5" Grid.ColumnSpan="3" Margin="5,0,0,0" Padding="0"  Foreground="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}">
+            <TextBlock Text="New Value"/>
+        </Label>
+
+
+        <Separator Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="7" Background="White"  Margin="2,10,2,5" />
+
+        <Grid Grid.Row="0" x:Name="gridMinMax" Visibility="Hidden" Grid.ColumnSpan="9" HorizontalAlignment="Center" VerticalAlignment="Center" MouseDown="OnGridMinMaxMouseDown">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Label Grid.Column="0" Grid.Row="0" Content="{Binding Items[KeyNum_Min].Text, Source={StaticResource KeyboardManager}, FallbackValue=Min}"
+                   Foreground="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}"/>
+            <Label Grid.Column="1" Grid.Row="0" x:Name="MinValueLabel"
+                   Foreground="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}"/>
+            <Label Grid.Column="0" Grid.Row="1" Content="{Binding Items[KeyNum_Max].Text, Source={StaticResource KeyboardManager}, FallbackValue=Max}" 
+                   Foreground="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}"/>
+            <Label Grid.Column="1" Grid.Row="1" x:Name="MaxValueLabel" 
+                   Foreground="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}"/>
+        </Grid>
+
+        <Button x:Name="KeyNum_0_0" Grid.Row="6" Grid.Column="1" Content="{Binding Items[KeyNum_0_0].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnPositiveClick"/>
+        <Button x:Name="KeyNum_0_1" Grid.Row="6" Grid.Column="3" Content="{Binding Items[KeyNum_0_1].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnNegativeClick"/>
+        <Button x:Name="KeyNum_0_2" Grid.Row="6" Grid.Column="5" Grid.ColumnSpan="3" Content="{Binding Items[KeyNum_0_2].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardAutoHorizontalButtonStyle}" Click="OnBkspClick"/>
+
+        <Button x:Name="KeyNum_1_0" Grid.Row="8" Grid.Column="1" Content="{Binding Items[KeyNum_1_0].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+        <Button x:Name="KeyNum_1_1" Grid.Row="8" Grid.Column="3" Content="{Binding Items[KeyNum_1_1].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+        <Button x:Name="KeyNum_1_2" Grid.Row="8" Grid.Column="5" Content="{Binding Items[KeyNum_1_2].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+        <Button x:Name="KeyNum_1_3" Grid.Row="8" Grid.Column="7" Grid.RowSpan="3" Content="{Binding Items[KeyNum_1_3].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardAutoVerticalButtonStyle}"  Click="OnExitClick"/>
+
+        <Button x:Name="KeyNum_2_0" Grid.Row="10" Grid.Column="1" Content="{Binding Items[KeyNum_2_0].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+        <Button x:Name="KeyNum_2_1" Grid.Row="10" Grid.Column="3" Content="{Binding Items[KeyNum_2_1].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+        <Button x:Name="KeyNum_2_2" Grid.Row="10" Grid.Column="5" Content="{Binding Items[KeyNum_2_2].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+
+        <Button x:Name="KeyNum_3_0" Grid.Row="12" Grid.Column="1" Content="{Binding Items[KeyNum_3_0].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick" />
+        <Button x:Name="KeyNum_3_1" Grid.Row="12" Grid.Column="3" Content="{Binding Items[KeyNum_3_1].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+        <Button x:Name="KeyNum_3_2" Grid.Row="12" Grid.Column="5" Content="{Binding Items[KeyNum_3_2].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}" Click="OnKeyClick"/>
+        <Button x:Name="KeyNum_3_3" Grid.Row="12" Grid.Column="7" Grid.RowSpan="3" Content="{Binding Items[KeyNum_3_3].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardAutoVerticalButtonStyle}"  Click="OnEnterClick"/>
+
+        <Button x:Name="KeyNum_4_0" Grid.Row="14" Grid.Column="1" Grid.ColumnSpan="3" Content="{Binding Items[KeyNum_4_0].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardAutoHorizontalButtonStyle}"  Click="OnKeyClick" />
+        <Button x:Name="KeyNum_4_1" Grid.Row="14" Grid.Column="5" Content="{Binding Items[KeyNum_4_1].Text, Source={StaticResource KeyboardManager}}" Style="{StaticResource KeyboardButtonStyle}"  Click="OnDecimalClick"/>
+
+    </Grid>
+</Window>

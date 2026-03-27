@@ -1,0 +1,88 @@
+﻿<UserControl x:Class="VisualControls.JTimePicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualControls"
+             mc:Ignorable="d" 
+             d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=local:JTimePicker}"
+             d:DesignHeight="600" d:DesignWidth="800" 
+             Loaded="OnLoaded" Margin="4" Background="Transparent">
+    <Border BorderBrush="{Binding Color}" BorderThickness="4" CornerRadius="10" Background="{Binding BackColor}">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <ToggleButton Grid.Column="2"
+                              Background="{Binding Color}"
+                              Foreground="{Binding BackColor}"
+                              Style="{StaticResource TimeFormatButton}"
+                              IsChecked="{Binding Format24, Mode=TwoWay}"/>
+
+            </Grid>
+
+            <Rectangle Grid.Row="1" Fill="{Binding Color}" Height="4" Margin="8 0"/>
+
+            <Viewbox Grid.Row="2" Margin="8 4">
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+
+                    <local:CircularListView x:Name="Hours" Color="{Binding Color}" ItemsSource="{Binding HoursItems}" 
+                                            Width="{Binding FontSize, Converter={StaticResource ScalarConverter}, ConverterParameter=2.5}"/>
+
+                    <TextBlock Text=":" FontSize="{Binding FontSize}" Foreground="{Binding Color}" 
+                               FontWeight="DemiBold" Height="{Binding Height, ElementName=Minutes}" />
+
+                    <local:CircularListView x:Name="Minutes" Color="{Binding Color}" ItemsSource="{Binding MinutesItems}" 
+                                            Width="{Binding FontSize, Converter={StaticResource ScalarConverter}, ConverterParameter=2.5}"/>
+
+                    <TextBlock Text=":" FontSize="{Binding FontSize}" Foreground="{Binding Color}" 
+                               Visibility="{Binding SecondsVisibility}"
+                               FontWeight="DemiBold" Height="{Binding Height, ElementName=Seconds}"/>
+
+                    <local:CircularListView x:Name="Seconds" Color="{Binding Color}" ItemsSource="{Binding SecondsItems}" 
+                                            Visibility="{Binding SecondsVisibility}"
+                                            Width="{Binding FontSize, Converter={StaticResource ScalarConverter}, ConverterParameter=2.5}"/>
+
+                    <TextBlock Text="  " FontSize="{Binding FontSize}" Foreground="{Binding Color}" FontWeight="DemiBold"
+                               Height="{Binding Height, ElementName=TimeFormat}" 
+                               Visibility="{Binding Format24, Converter={StaticResource NegateBoolToCollapseConverter}}"/>
+    
+                    <local:CircularListView x:Name="TimeFormat" Color="{Binding Color}" ItemsSource="{Binding FormatItems}"
+                                            Visibility="{Binding Format24, Converter={StaticResource NegateBoolToCollapseConverter}}"
+                                            Width="{Binding FontSize, Converter={StaticResource ScalarConverter}, ConverterParameter=2.5}"/>
+
+                </StackPanel>
+
+            </Viewbox>
+
+            <Rectangle Grid.Row="3" Fill="{Binding Color}" Height="4" Margin="8 0"/>
+
+            <Button Grid.Row="4" Style="{StaticResource AppBaseButton}"
+                    Background="Transparent"
+                    BorderBrush="{Binding Color}"
+                    BorderThickness="1"
+                    Click="OnSetTime" Margin="8">
+
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="{Binding TitleFontSize}"
+                           Foreground="{Binding Color}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Button>
+
+        </Grid>
+
+    </Border>
+    
+</UserControl>
